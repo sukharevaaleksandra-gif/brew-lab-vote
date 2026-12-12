@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+<title>brew-lab vote</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="brew-lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#DFD6C7">
+
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+<img
+src="assets/logo.png"
+class="logo"
+alt="brew-lab">
+
+</header>
+
+<main class="vote-container">
+
+<h1>
+
+Какой батч<br>
+понравился больше?
+
+</h1>
+
+<div class="buttons">
+
+<button
+class="vote-button"
+onclick="vote('left')">
+
+левый батч
+
+</button>
+
+<button
+class="vote-button"
+onclick="vote('right')">
+
+правый батч
+
+</button>
+
+</div>
+
+</main>
+
+<div class="thanks hidden">
+
+<div class="thanks-text"></div>
+
+</div>
+
+</div>
+
+<script src="storage.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
