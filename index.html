@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>brew-lab admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+    --background:#DFD6C7;
+    --text:#323233;
+
+}
+
+*{
+
+    box-sizing:border-box;
+
+}
+
+body{
+
+    margin:0;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    font-family:"IBM Plex Mono", monospace;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.container{
+
+    width:min(90vw,700px);
+
+}
+
+h1{
+
+    font-size:38px;
+
+    font-weight:400;
+
+    margin-bottom:50px;
+
+}
+
+.card{
+
+    border:1px solid var(--text);
+
+    border-radius:10px;
+
+    padding:30px;
+
+    margin-bottom:25px;
+
+}
+
+.row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:28px;
+
+    margin-bottom:20px;
+
+}
+
+.total{
+
+    margin-top:35px;
+
+    padding-top:25px;
+
+    border-top:1px solid var(--text);
+
+    font-size:24px;
+
+}
+
+button{
+
+    width:100%;
+
+    height:70px;
+
+    border:1px solid var(--text);
+
+    border-radius:10px;
+
+    background:transparent;
+
+    color:var(--text);
+
+    font-family:"IBM Plex Mono", monospace;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+
+.percent{
+
+    font-size:18px;
+
+    opacity:.7;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>brew-lab vote</h1>
+
+<div class="card">
+
+<div class="row">
+
+<div>
+
+<div>левый батч</div>
+
+<div class="percent" id="leftPercent">0%</div>
+
+</div>
+
+<div id="leftVotes">0</div>
+
+</div>
+
+<div class="row">
+
+<div>
+
+<div>правый батч</div>
+
+<div class="percent" id="rightPercent">0%</div>
+
+</div>
+
+<div id="rightVotes">0</div>
+
+</div>
+
+<div class="total">
+
+Всего голосов:
+<span id="totalVotes">0</span>
+
+</div>
+
+</div>
+
+<button onclick="resetResults()">
+
+Сбросить результаты
+
+</button>
+
+</div>
+
+<script>
+
+const STORAGE_KEY = "brewLabVote_v1";
+
+function loadVotes(){
+
+    const empty = {
+
+        left:0,
+
+        right:0,
+
+        history:[]
+
+    };
+
+    let data = empty;
+
+    try{
+
+        data = JSON.parse(
+
+            localStorage.getItem(STORAGE_KEY)
+
+        ) || empty;
+
+    }
+
+    catch{
+
+        data = empty;
+
+    }
+
+    const total = data.left + data.right;
+
+    const leftPercent = total
+        ? Math.round(data.left / total * 100)
+        : 0;
+
+    const rightPercent = total
+        ? Math.round(data.right / total * 100)
+        : 0;
+
+    document.getElementById("leftVotes").textContent = data.left;
+    document.getElementById("rightVotes").textContent = data.right;
+
+    document.getElementById("leftPercent").textContent =
+        leftPercent + "%";
+
+    document.getElementById("rightPercent").textContent =
+        rightPercent + "%";
+
+    document.getElementById("totalVotes").textContent = total;
+
+}
+
+function resetResults(){
+
+    if(!confirm("Удалить все результаты?")){
+
+        return;
+
+    }
+
+    localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify({
+
+            left:0,
+
+            right:0,
+
+            history:[]
+
+        })
+
+    );
+
+    loadVotes();
+
+}
+
+loadVotes();
+
+/* обновление каждые 500 мс */
+
+setInterval(loadVotes, 500);
+
+</script>
+
+</body>
+
+</html>
